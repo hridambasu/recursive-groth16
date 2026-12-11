@@ -1,0 +1,54 @@
+[package]
+name = "recursive-groth16"
+version = "0.1.0"
+edition = "2021"
+authors = ["Hridam Basu"]
+description = "Recursive Groth16 proofs over the MNT4/MNT6-298 cycle: Coda-style step/wrap composition with an in-circuit gammaless Groth16 verifier."
+license = "MIT"
+repository = "https://github.com/hridambasu/recursive-groth16"
+readme = "README.md"
+keywords = ["zk-snark", "groth16", "recursion", "ivc", "arkworks"]
+categories = ["cryptography"]
+
+[features]
+default = ["parallel"]
+# Multi-threaded proving and key generation.
+parallel = [
+    "ark-std/parallel",
+    "ark-ff/parallel",
+    "ark-ec/parallel",
+    "ark-groth16/parallel",
+    "ark-relations/parallel",
+    "ark-r1cs-std/parallel",
+    "ark-crypto-primitives/parallel",
+]
+
+[dependencies]
+ark-crypto-primitives = { version = "0.6", default-features = false, features = ["std", "sponge", "constraints"] }
+ark-ec = { version = "0.6", features = ["std"] }
+ark-ff = { version = "0.6", features = ["std"] }
+ark-groth16 = { version = "0.6", default-features = false, features = ["std"] }
+ark-mnt4-298 = { version = "0.6", features = ["r1cs", "std"] }
+ark-mnt6-298 = { version = "0.6", features = ["r1cs", "std"] }
+ark-r1cs-std = "0.6"
+ark-relations = { version = "0.6", features = ["std"] }
+ark-serialize = { version = "0.6", features = ["derive", "std"] }
+ark-std = "0.6"
+
+[dev-dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+
+# Pairing gadgets are unusably slow without optimisation, so tests and
+# debug builds optimise dependencies and the crate itself.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
+
+[profile.release]
+codegen-units = 4
