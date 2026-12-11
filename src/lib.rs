@@ -5,6 +5,7 @@
 
 pub mod cycle;
 pub mod error;
+pub mod groth16;
 pub mod hash;
 
 pub use cycle::{tick_to_tock, Tick, TickFr, Tock, TockFr};
